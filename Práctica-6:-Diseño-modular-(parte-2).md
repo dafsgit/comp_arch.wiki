@@ -393,7 +393,9 @@ Para que el programa funcione como es debido, las conexiones entre los pines del
 | Gnd | Gnd |
 
 Cabe resaltar que no se utilizó ningún otro elemento electrónico como resistencias o algún switch.
+
 El programa fue ejecutado y los cinco comandos fueron introducidos en un vídeo, el cual se puede ver **[aquí](https://youtu.be/5OQtZ68zGeo)**.
+El vídeo muestra el monitor serial, así como la respuesta del módulo a los comandos introducidos por el usuario.
 
 # Conclusiones
 Aprendí la teoría básica de cómo funcionan los módulos en la práctica pasada, donde la matriz de LEDs también cumplió el rol del módulo controlado por Arduino a través de comunicación serial UART con un fin específico.
