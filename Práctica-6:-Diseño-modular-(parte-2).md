@@ -69,4 +69,4 @@ El programa fue ejecutado y los dos comandos fueron introducidos en un vídeo, e
 
 
 
-_Written by Dafne V. Peña Cortés (A01732610)._
+_Escrito por Dafne V. Peña Cortés (A01732610)._
