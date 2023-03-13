@@ -405,11 +405,11 @@ Gracias a la experiencia, esta práctica se me hizo mucho más sencilla pero fue
 La lógica desarrollada fue de gran ayuda para despejar algunas dudas que surgieron mientras hice la práctica pasada, pero aún me gustaría adentrarme más al tema de la comunicación entre el microprocesador y los módulos seleccionados.
 
 # Referencias
-[1] Injosoft AB. (2023). ASCII table according to Windows-1252. Recuperado de: https://www.ascii-code.com/
+[1] Injosoft AB. (2023). _ASCII table according to Windows-1252_. Recuperado de: https://www.ascii-code.com/
 
-[2] Roth, J. (s/f). gistfile1.ino. Recuperado de: https://gist.github.com/rothwerx/700f275d078b3483509f
+[2] Roth, J. (s/f). _gistfile1.ino_. Recuperado de: https://gist.github.com/rothwerx/700f275d078b3483509f
 
-[3] Villalpando, J.A. (s/f). Circuitos con Arduino. Tutorial de iniciación a Arduino: Matriz de LED de 8x8 con MAX7219. Recuperado de: http://kio4.com/arduino/15bmatriz8x8.htm
+[3] Villalpando, J.A. (s/f). _Circuitos con Arduino. Tutorial de iniciación a Arduino: Matriz de LED de 8x8 con MAX7219_. Recuperado de: http://kio4.com/arduino/15bmatriz8x8.htm
 
 
 
