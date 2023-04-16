@@ -1,6 +1,3 @@
-_la forma en la que compiló cada uno de los programas y su sintaxis, haciendo hincapié en el llamado desde
-la terminal, la versión empleada del compilador en cada uno de los casos y la respuesta del sistema_
-
 # Descripción
 En esta práctica se va a realizar la comprobación del funcionamiento correcto del sistema operativo de la Raspberry llamando a dos de los compiladores incluidos: gcc y python.
 
@@ -11,6 +8,7 @@ Se creará un programa en C y Python que despliegue los primeros 19 números de 
 Se expondrá el código y se analizarán cada uno de los programas mencionados anteriormente.
 
 ## Serie Fibonacci en lenguaje C
+
 ```
 #include <stdio.h>
 
@@ -29,7 +27,7 @@ void fibonacci(int n) {
 ```
 
 Lo primero que se hace es llamar a la librería `stdio.h`, que es básica para usar las funciones más comunes en lenguaje C.
-Después se crea una función que realiza todo el cálculo de la serie Fibonacci. Esta función recibe la posición deseada hasta donde se quiere desplegar la serie; en este caso será 18, ya que los primeros 19 números abarcan las posiciones 0 a 18.
+Después se crea una función que realiza todo el cálculo de la serie Fibonacci. Esta función recibe la posición deseada hasta donde se quiere desplegar la serie; en este caso será 18, ya que los primeros 19 números abarcan las posiciones 0 a 18. Después se declaran 3 variables: una para el resultado actual, una para el siguiente y la última es una variable temporal. Las primeras dos variables contienen los dos primeros números de la serie de Fibonacci, 0 y 1 (actual y siguiente), que corresponden a las posiciones de los mismos valores. Así, el _for loop_ inicia en la posición 1, primero imprime el número actual, convierte el número siguiente al actual y calcula el siguiente con la suma de los valores anteriores del actual y el siguiente. Por último, la función imprime el resultado hasta la posición del argumento.
 
 ```
 int main()
@@ -42,41 +40,63 @@ int main()
 }
 ```
 
+En el main, lo único que se hace es imprimir un banner anunciando que se imprimirán los primeros 19 números de la serie Fibonacci, por lo que la última posición a imprimir es la 18 y ese dato se manda como argumento cuando se llama a la función `fibonacci`.
 
 ## Serie Fibonacci en Python
 
+```
+print("Los primeros 19 números de la serie Fibonacci son:")
+n = 18
+
+n_minus_two = 0
+print(f"{n_minus_two}, ", end='', flush=True)
+n_minus_one = 1
+print(f"{n_minus_one}, ", end='', flush=True)
+```
+
+En Python se sigue casi el mismo algoritmo que en lenguaje C. Aquí lo primero que se hace es imprimir el banner anunciando que se imprimirán los primeros 19 números de la serie Fibonacci, se asigna la posición a parar como la 18 y se imprimen los primeros dos números de la serie, que corresponden con sus posiciones.
+
+```
+for num in range(2, n+1):
+   temp = n_minus_one + n_minus_two
+   if num < n:
+       print(f"{temp}, ", end='', flush=True)
+   else:
+       print(f"{temp}", flush=True)
+   n_minus_two = n_minus_one
+   n_minus_one = temp
+```
+
+El _for loop_ imprime las posiciones desde la número 2 hasta la 18. Primero calcula el número de la posición actual, lo imprime con un determinado formato y luego recorre las variables para la siguiente iteración.
 
 # Resultados
-Para que el programa funcione como es debido, las conexiones entre los pines del Arduino y los pines de la matriz de LEDs deben ir de la siguiente manera:
+Para que el programa en lenguaje C funcione, tiene que compilarse con gcc por medio de la terminal en Raspbian. Los comandos para lograrlo son los siguientes:
 
-| Arduino | Matriz de LEDs 8x32 |
-| :---: | :---: |
-| 10 | CS |
-| 11 | CLK |
-| 12 | DIN |
-| 5V | V<sub>cc</sub> |
-| Gnd | Gnd |
+```
+$ gcc fib.c –o fibc
+$ ./fibc
+```
 
-Cabe resaltar que no se utilizó ningún otro elemento electrónico como resistencias o algún switch.
+Cabe resaltar que estos comandos deben ejecutarse en una terminal dentro de la carpeta donde está el archivo `.c`. Lo que hace el primer comando es crear un archivo ejecutable llamado `fibc` a partir de compilar el archivo `.c`. El segundo comando ejecuta el archivo `fibc` para que se muestre el resultado del programa en la terminal, el cual se muestra a continuación:
 
-El programa fue ejecutado y los cinco comandos fueron introducidos en un vídeo, el cual se puede ver **[aquí](https://youtu.be/5OQtZ68zGeo)**.
-El vídeo muestra el monitor serial, así como la respuesta del módulo a los comandos introducidos por el usuario.
+![compilación del programa en c](*link*)
+
+Para que el programa en python funcione el proceso es más fácil, ya que los programas escritos en este lenguaje no se compilan, sino que se interpretan. Esto significa que sólo se tiene que llamar al intérprete Python que ya tiene Raspbian y darle el nombre del archivo para que muestre sus resultados.
+
+```
+$ python fib.py
+```
+
+![compilación del programa en python](*link*)
+
+Como se puede ver, ambos programas imprimen lo mismo: el banner diciendo de qué va el programa y los primeros 19 números de la serie Fibonacci.
+
+Las versiones del compilador gcc y el intérprete python usadas fueron las siguientes:
+
+![versiones de gcc y python](*link*)
 
 # Conclusiones
-Aprendí la teoría básica de cómo funcionan los módulos en la práctica pasada, donde la matriz de LEDs también cumplió el rol del módulo controlado por Arduino a través de comunicación serial UART con un fin específico.
-
-Gracias a la experiencia, esta práctica se me hizo mucho más sencilla pero fue interesante incorporar más comandos con más complejidad. Probablemente exista una forma más eficiente de construir el flujo de acciones que hace el programa con los comandos, pero para este ejercicio se utilizaron banderas y estructuras _if_ en la mayor parte por su fácil entendimiento y modificación.
-
-La lógica desarrollada fue de gran ayuda para despejar algunas dudas que surgieron mientras hice la práctica pasada, pero aún me gustaría adentrarme más al tema de la comunicación entre el microprocesador y los módulos seleccionados.
-
-# Referencias
-[1] Injosoft AB. (2023). _ASCII table according to Windows-1252_. Recuperado de: https://www.ascii-code.com/
-
-[2] Roth, J. (s/f). _gistfile1.ino_. Recuperado de: https://gist.github.com/rothwerx/700f275d078b3483509f
-
-[3] Villalpando, J.A. (s/f). _Circuitos con Arduino. Tutorial de iniciación a Arduino: Matriz de LED de 8x8 con MAX7219_. Recuperado de: http://kio4.com/arduino/15bmatriz8x8.htm
-
-
+Con esta práctica pude familiarizarme con Raspbian y trabajar por primera vez con una Raspberry. Me asombra que fue muy parecido a una computadora normal, ya que el sistema operativo es muy similar e igual de intuitivo. Gracias a esta experiencia, ahora es seguro que la imagen y el sistema operativo cargados en la Raspberry funcionan correctamente. Este trabajo fue sencillo pero fue interesante recordar los básicos de estos dos lenguajes tan usados. Me gustaría incorporar comandos y programas con más complejidad.
 
 
 _<sub>Escrito por Dafne V. Peña Cortés (A01732610).</sub>_
