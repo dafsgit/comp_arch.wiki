@@ -73,13 +73,13 @@ El _for loop_ imprime las posiciones desde la número 2 hasta la 18. Primero cal
 Para que el programa en lenguaje C funcione, tiene que compilarse con gcc por medio de la terminal en Raspbian. Los comandos para lograrlo son los siguientes:
 
 ```
-$ gcc fib.c –o fibc
+$ gcc –o fibc fib.c
 $ ./fibc
 ```
 
 Cabe resaltar que estos comandos deben ejecutarse en una terminal dentro de la carpeta donde está el archivo `.c`. Lo que hace el primer comando es crear un archivo ejecutable llamado `fibc` a partir de compilar el archivo `.c`. El segundo comando ejecuta el archivo `fibc` para que se muestre el resultado del programa en la terminal, el cual se muestra a continuación:
 
-![compilación del programa en c](*link*)
+![compilación del programa en c](https://github.com/dafsgit/comp_arch/blob/main/img/fibc.png)
 
 Para que el programa en python funcione el proceso es más fácil, ya que los programas escritos en este lenguaje no se compilan, sino que se interpretan. Esto significa que sólo se tiene que llamar al intérprete Python que ya tiene Raspbian y darle el nombre del archivo para que muestre sus resultados.
 
@@ -87,13 +87,13 @@ Para que el programa en python funcione el proceso es más fácil, ya que los pr
 $ python fib.py
 ```
 
-![compilación del programa en python](*link*)
+![interpretación del programa en python](https://github.com/dafsgit/comp_arch/blob/main/img/fibpy.png)
 
 Como se puede ver, ambos programas imprimen lo mismo: el banner diciendo de qué va el programa y los primeros 19 números de la serie Fibonacci.
 
 Las versiones del compilador gcc y el intérprete python usadas fueron las siguientes:
 
-![versiones de gcc y python](*link*)
+![versiones de gcc y python](https://github.com/dafsgit/comp_arch/blob/main/img/gccpyver.png)
 
 # Conclusiones
 Con esta práctica pude familiarizarme con Raspbian y trabajar por primera vez con una Raspberry. Me asombra que fue muy parecido a una computadora normal, ya que el sistema operativo es muy similar e igual de intuitivo. Gracias a esta experiencia, ahora es seguro que la imagen y el sistema operativo cargados en la Raspberry funcionan correctamente. Este trabajo fue sencillo pero fue interesante recordar los básicos de estos dos lenguajes tan usados. Me gustaría incorporar comandos y programas con más complejidad.
