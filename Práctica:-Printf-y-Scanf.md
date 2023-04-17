@@ -1,7 +1,7 @@
 # Descripción
 Por medio de la terminal en Raspbian, se enviarán mensajes al usuario para que a través del teclado pueda definir un valor de **n** para esta ecuación:
 
-![suma de cuadrados](*link*)
+![suma de cuadrados](https://github.com/dafsgit/comp_arch/blob/main/img/sumsqrd.PNG)
 
 El programa se escribirá en ARM y deberá entregar el resultado de la evaluación de la ecuación anterior para el número indicado por el usuario y en caso de exceder el valor límite de 32 bits, enviará un mensaje de error al usuario informándole que excedió el límite permitido por la arquitectura de enteros.
 Este programa se apoyará de las funciones externas _printf_ y _scanf_, las cuales se llamarán dentro del código y se usarán para imprimir en la terminal, así como leer los datos escritos por el usuario, respectivamente.
@@ -101,7 +101,7 @@ $ ./n_squared_done
 Cabe resaltar que para que estos comandos funcionen y se pueda compilar el programa correctamente, la terminal debe estar dentro de la carpeta donde se encuentra el archivo.
 Los resultados obtenidos fueron los siguientes:
 
-![resultados de ejecución](*link*)
+![resultados de ejecución](https://github.com/dafsgit/comp_arch/blob/main/img/n_squared_done.png)
 
 Como se puede observar en las imágenes, se introdujeron varios números como argumentos para verificar que el programa esté hecho correctamente. Se puede apreciar que, en todos los ejemplos, el programa da la respuesta correcta y que en los casos donde el número sobrepasa el límite, el mensaje que aparece es el adecuado.
 
