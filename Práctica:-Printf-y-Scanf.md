@@ -11,15 +11,15 @@ El código está dividido en 3 partes: la declaración de variables, el `main` y
 
 ```gas
 .data
-.balign 4										@ First message
+.balign 4				@ First message
 message1: .asciz "Escribe un numero: "
 .balign 4
 message2: .asciz "La suma de cuadrados con n = %d es %d\n"
 .balign 4
 message3: .asciz "N es muy grande, usa otro numero"
-.balign 4										@ Format pattern for scanf
+.balign 4				@ Format pattern for scanf
 scan_pattern: .asciz "%d"
-.balign 4										@ Where scanf will store the number read
+.balign 4				@ Where scanf will store the number read
 number_read: .word 0
 .balign 4
 return: .word 0
