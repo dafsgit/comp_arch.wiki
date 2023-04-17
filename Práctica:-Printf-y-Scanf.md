@@ -103,7 +103,7 @@ Los resultados obtenidos fueron los siguientes:
 
 ![resultados de ejecución](https://github.com/dafsgit/comp_arch/blob/main/img/n_squared_done.png)
 
-Como se puede observar en las imágenes, se introdujeron varios números como argumentos para verificar que el programa esté hecho correctamente. Se puede apreciar que, en todos los ejemplos, el programa da la respuesta correcta y que en los casos donde el número sobrepasa el límite, el mensaje que aparece es el adecuado.
+Como se puede observar en las imágenes, se introdujeron varios números como argumentos para verificar que el programa esté hecho correctamente. Se puede apreciar que, en todos los ejemplos, el programa da la respuesta correcta.
 
 # Conclusiones
 Hacer esta práctica con un set de instrucciones tan limitado definitivamente le agrega complejidad al problema, pero es una mejora comparando con ensamblador, ya que este lenguaje sí tiene una instrucción para multiplicar. Con este tipo de lenguajes se puede jugar con la secuencia de instrucciones y las estructuras para conseguir diferentes resultados.
