@@ -82,7 +82,7 @@ Como se puede ver, el programa funcionó correctamente, desplegando el escudo de
 ![resultado en pantalla OLED 1](https://github.com/dafsgit/comp_arch/blob/main/img/i2cRasp_1.jpg)
 
 # Conclusiones
-
+Con esta práctica pude ganar más experiencia con la Raspberry y también con python, pues nunca había programado hardware en este lenguaje. Instalar las librerías extra no fue un gran problema debido a que el profesor nos dio los comandos necesarios para que los programas funcionaran bien. Creo que con esta práctica vimos la versatilidad que puede tener la Raspberry. Fue bastante interesante manejar de manera tan sencilla una pantalla como esta, me gustaría incorporar cosas más dinámicas y programas con más complejidad.
 
 
 _<sub>Escrito por Dafne V. Peña Cortés (A01732610).</sub>_
