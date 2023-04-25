@@ -16,7 +16,7 @@ import adafruit_ssd1306
 import time
 ```
 
-Lo primero es 
+Lo primero es importar todas las librerías que se necesitan, entre las cuales estarán los protocolos ya existentes en Adafruit y las estructuras de imagen para poder mostrar lo necesario por la pantalla OLED de una manera más sencilla.
 
 ```python
 i2c = busio.I2C(SCL, SDA)
@@ -30,6 +30,8 @@ draw = ImageDraw.Draw(image)
 font = ImageFont.load_default()
 ```
 
+Después, se declaran los buses que se estarán usando para la comunicación I2C. La pantalla OLED se declara como dispositivo I2C y se vacía la pantalla. Se crea un elemento imagen para manejar fácilmente los gráficos más adelante.
+
 ```python
 # Dibujar escudo del tec
 draw.line((28,3,37,3), fill=255)
@@ -41,6 +43,8 @@ draw.line((37,62,37,62), fill=255)
 draw.line((37,62,37,62), fill=255)
 ```
 
+Lo siguiente es dibujar el escudo del Tecnológico de Monterrey, el método que se ocupó fue dibujarlo sólo con líneas horizontales. Para formar el escudo se necesitaron aproximadamente 230 líneas. Como se puede ver en el código, para dibujar una línea se necesitan las coordenadas del punto inicial y el punto final, así como el relleno (0 equivale a que no se verá y 255 a que sí será visible).
+
 ```python
 # Escribir nombre completo
 draw.text((68, 4), 'Dafne', font=font, fill=255)
@@ -51,6 +55,8 @@ draw.text((68, 49), 'Cortés', font=font, fill=255)
 disp.image(image)
 disp.show()
 ```
+
+Ya que el escudo está dibujado en la mitad izquierda de la pantalla OLED, sigue colocar el nombre completo de la alumna en la mitad derecha. Para ello se utiliza una función muy parecida a la de hacer líneas que se utilizó previamente. Se coloca la coordenada de la esquina superior izquierda para el recuadro de texto, después la cadena de caracteres que se mostrará, la fuente (que previamente se declaró como la default) y el nivel de relleno.
 
 # Resultados
 Para que el programa funcione como es debido, las conexiones entre los pines de la Raspberry y los pines de la pantalla OLED deben ir de la siguiente manera:
@@ -66,7 +72,12 @@ Cabe resaltar que no se utilizó ningún otro elemento electrónico como resiste
 
 ![resultado en pantalla OLED 2](https://github.com/dafsgit/comp_arch/blob/main/img/i2cRasp_2.jpg)
 
-El programa fue ejecutado y como se puede ver, el programa funcionó correctamente, desplegando el escudo de la universidad y el nombre completo de la alumna.
+El programa fue ejecutado en la terminal de la Raspberry de la siguiente manera. Es importante mencionar que la terminal debe estar dentro de la carpeta que contiene el archivo de python.
+```
+$ python i2crasp.py
+```
+
+Como se puede ver, el programa funcionó correctamente, desplegando el escudo de la universidad y el nombre completo de la alumna.
 
 ![resultado en pantalla OLED 1](https://github.com/dafsgit/comp_arch/blob/main/img/i2cRasp_1.jpg)
 
