@@ -71,7 +71,7 @@ El programa fue ejecutado y como se puede ver, el programa funcionó correctamen
 ![resultado en pantalla OLED 1](https://github.com/dafsgit/comp_arch/blob/main/img/i2cRasp_1.jpg)
 
 # Conclusiones
-Con esta práctica pude familiarizarme con Raspbian y trabajar por primera vez con una Raspberry. Me asombra que fue muy parecido a una computadora normal, ya que el sistema operativo es muy similar e igual de intuitivo. Gracias a esta experiencia, ahora es seguro que la imagen y el sistema operativo cargados en la Raspberry funcionan correctamente. Este trabajo fue sencillo pero fue interesante recordar los básicos de estos dos lenguajes tan usados. Me gustaría incorporar comandos y programas con más complejidad.
+
 
 
 _<sub>Escrito por Dafne V. Peña Cortés (A01732610).</sub>_
