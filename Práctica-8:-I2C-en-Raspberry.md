@@ -6,7 +6,7 @@ Para este fin se creará un programa en Python que establezca una comunicación 
 El programa que se realizará va a desplegar el logo del Tecnológico de Monterrey del lado izquierdo de la pantalla OLED y el nombre completo del alumno en el lado derecho.
 
 # Metodología
-
+Se expondrá el código y se analizará cada una de sus partes.
 
 ```python
 from board import SCL, SDA
@@ -15,6 +15,8 @@ from PIL import Image, ImageDraw, ImageFont
 import adafruit_ssd1306
 import time
 ```
+
+Lo primero es 
 
 ```python
 i2c = busio.I2C(SCL, SDA)
@@ -51,7 +53,22 @@ disp.show()
 ```
 
 # Resultados
+Para que el programa funcione como es debido, las conexiones entre los pines de la Raspberry y los pines de la pantalla OLED deben ir de la siguiente manera:
 
+| Raspberry | Pantalla OLED |
+| :---: | :---: |
+| 1 (3V3) | V<sub>cc</sub> |
+| 6 (GND) | GND |
+| 5 (SCL1) | SCL |
+| 3 (SDA1) | SDA |
+
+Cabe resaltar que no se utilizó ningún otro elemento electrónico como resistencias, el dispositivo se conectó directamente.
+
+![resultado en pantalla OLED 2](https://github.com/dafsgit/comp_arch/blob/main/img/i2cRasp_2.jpg)
+
+El programa fue ejecutado y como se puede ver, el programa funcionó correctamente, desplegando el escudo de la universidad y el nombre completo de la alumna.
+
+![resultado en pantalla OLED 1](https://github.com/dafsgit/comp_arch/blob/main/img/i2cRasp_1.jpg)
 
 # Conclusiones
 Con esta práctica pude familiarizarme con Raspbian y trabajar por primera vez con una Raspberry. Me asombra que fue muy parecido a una computadora normal, ya que el sistema operativo es muy similar e igual de intuitivo. Gracias a esta experiencia, ahora es seguro que la imagen y el sistema operativo cargados en la Raspberry funcionan correctamente. Este trabajo fue sencillo pero fue interesante recordar los básicos de estos dos lenguajes tan usados. Me gustaría incorporar comandos y programas con más complejidad.
