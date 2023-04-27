@@ -14,7 +14,7 @@ GPIO.setmode(GPIO.BCM)
 GPIO.setwarnings(False)
 ```
 
-
+Primero se importa la librería que tiene las funciones para configurar los pines GPIO de la Raspberry, así como la librería time. También se indica que se ocupará el modo BCM para llamar a los pines de la Raspberry (número de GPIO, no número de pin físico) y se apagan las advertencias que puedan salir.
 
 ```python
 a = 14
@@ -36,7 +36,7 @@ GPIO.setup(g, GPIO.OUT)
 GPIO.setup(s, GPIO.IN)
 ```
 
-
+Después se asigna el número BCM de pin GPIO a cada nombre de los 7 segmentos del display, la letra `s` no es un segmento del display, sino el pin donde irá conectado un botón que controla el sentido de la cuenta. Se configuran todos los pines GPIO asignados a los segmentos del display (`a` a `g`) como salidas, y el pin donde irá el botón como entrada.
 
 ```python
 i = 0
@@ -60,7 +60,7 @@ while True:
 		GPIO.output(g,1)
 ```
 
-
+Se inicializa el contador `i` en cero. Luego viene el código del ciclo infinito, que contiene una estructura _if-elif_ bastante grande. Son 16 casos que decodifican el contador (0 a 15) a la secuencia que se mostrará en el display (0 a F). Cada segmento del display es como un LED, entonces en cada caso se indica cuáles de esos 7 segmentos deben estar prendidos según cómo queremos que se vea el dígito.
 
 ```python
 	sentido = GPIO.input(s)
@@ -78,6 +78,7 @@ while True:
 	time.sleep(1)
 ```
 
+Aún dentro del ciclo infinito, el valor del botón es leído. Con una estructura _if-else_ se determina que si el botón no está presionado (cero lógico), la cuenta es ascendente y cuando llegue a 15 regresará a 0. Por otro lado, mientras el botón esté presionado (uno lógico), la cuenta es descendente y cuando llegue a 0 regresará a 15 para empezar de nuevo.
 
 # Resultados
 Para que el programa funcione como es debido, las conexiones entre los pines de la Raspberry, los pines del display de 7 segmentos de cátodo común y el botón de indicación de sentido deben ir de la siguiente manera:
