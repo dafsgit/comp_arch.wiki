@@ -7,7 +7,75 @@ Para ello, se programará en Python un contador ascendente y descendente de 0 a 
 Se expondrá el código y se analizará cada una de sus partes.
 
 ```python
+import RPi.GPIO as GPIO
+import time
 
+GPIO.setmode(GPIO.BCM)
+GPIO.setwarnings(False)
+```
+
+
+
+```python
+a = 14
+b = 15
+c = 18
+d = 23
+e = 24
+f = 25
+g = 8
+s = 7
+
+GPIO.setup(a, GPIO.OUT)
+GPIO.setup(b, GPIO.OUT)
+GPIO.setup(c, GPIO.OUT)
+GPIO.setup(d, GPIO.OUT)
+GPIO.setup(e, GPIO.OUT)
+GPIO.setup(f, GPIO.OUT)
+GPIO.setup(g, GPIO.OUT)
+GPIO.setup(s, GPIO.IN)
+```
+
+
+
+```python
+i = 0
+while True:
+	if i == 0:
+		GPIO.output(a,1)
+		GPIO.output(b,1)
+		GPIO.output(c,1)
+		GPIO.output(d,1)
+		GPIO.output(e,1)
+		GPIO.output(f,1)
+		GPIO.output(g,0)
+	[...]
+	elif i == 15:
+		GPIO.output(a,1)
+		GPIO.output(b,0)
+		GPIO.output(c,0)
+		GPIO.output(d,0)
+		GPIO.output(e,1)
+		GPIO.output(f,1)
+		GPIO.output(g,1)
+```
+
+
+
+```python
+	sentido = GPIO.input(s)
+	if sentido == 0:
+		if i == 15:
+			i = 0
+		else:
+			i = i + 1
+	else:
+		if i == 0:
+			i = 15
+		else:
+			i = i - 1
+	
+	time.sleep(1)
 ```
 
 
@@ -38,7 +106,7 @@ $ python3 gpiorasp.py
 Como se puede ver en el vídeo de [aquí](https://youtu.be/oLO6kIxr6yQ), el programa funcionó correctamente desplegando la cuenta y, acorde al valor del botón, el sentido cambia.
 
 # Conclusiones
-Con esta práctica pude ganar más experiencia con la Raspberry y también con python, pues nunca había programado hardware en este lenguaje. Instalar las librerías extra no fue un gran problema debido a que el profesor nos dio los comandos necesarios para que los programas funcionaran bien. Creo que con esta práctica vimos la versatilidad que puede tener la Raspberry. Fue bastante interesante manejar de manera tan sencilla una pantalla como esta, me gustaría incorporar cosas más dinámicas y programas con más complejidad.
+Con esta práctica pude ganar mucha más experiencia con los pines de la Raspberry, me estoy familiarizando más con sus terminales, puertos y pines, entonces puedo imaginarme más aplicaciones. Programar hardware con python es muy fácil y conveniente. Creo que con esta práctica volvimos a ver la versatilidad que puede tener la Raspberry. Me gustó mucho esta práctica porque es más dinámica y compleja que la anterior.
 
 
 _<sub>Escrito por Dafne V. Peña Cortés (A01732610).</sub>_
