@@ -7,6 +7,10 @@ El programa permitirá la interacción con elementos gráficos tanto en la compu
 Se expondrá el código de python ejecutado en la computadora personal, así como en la Raspberry y se analizará cada una de sus partes.
 
 ## Código UI convertido a python
+
+
+![Diseño hecho en Qt Designer](https://github.com/dafsgit/comp_arch/blob/main/img/qtdesign.PNG)
+
 ```
 pyuic5 -x designer.ui -o designer.py
 ```
@@ -68,18 +72,18 @@ if __name__ == "__main__":
 
 
 # Resultados
-Para que el programa funcione como es debido, primero se subió el programa que emite los 7 mensajes en el puerto serial UART al Arduino por medio del IDE oficial con ayuda de una computadora. Después el Arduino se conectó al puerto USB de la Raspberry con un adaptador y el programa fue ejecutado en la terminal de la Raspberry de la siguiente manera. Es importante mencionar que la terminal debe estar dentro de la carpeta que contiene el archivo de python.
+Para que el programa funcione como es debido, primero se descargó la librería PyQt5 en la computadora personal y en la Raspberry. Después se ejecutó el script de python que da funcionalidad a los elementos gráficos.
 
 ```
-$ python3 serialraspyard.py
+$ python3 guiprueba.py
 ```
 
-Cabe resaltar que no se utilizó ningún otro elemento electrónico como resistencias, protoboard, entre otros; el dispositivo se conectó directamente.
+Cabe resaltar que no se utilizó ningún otro elemento electrónico, ya que es una interfaz gráfica.
 
-Como se puede ver en el vídeo de [aquí](https://youtu.be/Z5IRDMzSqP8), el programa funcionó correctamente: la Raspberry pudo recibir y decodificar los mensajes enviados por el Arduino correctamente para desplegarlos en la terminal.
+Como se puede ver en las siguientes imágenes, el programa funcionó correctamente: tanto en la computadora como en la Raspberry, el programa funcionó correctamente, dando resultados correctos en el análisis de vocales y consonantes.
 
 # Conclusiones
-Con esta práctica pude ganar experiencia utilizando la Raspberry con otro dispositivo que ejecuta código, como es un microcontrolador. Creo que esta práctica remarcó la versatilidad y flexibilidad que puede tener la Raspberry para implementar distintas aplicaciones. Fue interesante desarrollar ambos programas porque fueron muy sencillos, pero el protocolo UART es bastante complejo, entonces se puede apreciar el trabajo que hacen las librerías detrás de cámaras y cómo nos ayudan.
+Con esta práctica pude ganar experiencia utilizando 
 
 
 _<sub>Escrito por Dafne V. Peña Cortés (A01732610).</sub>_
