@@ -2,7 +2,7 @@
 En esta práctica se va a realizar un programa para microprocesador (Arduino) que se comunique con el usuario para controlar un módulo, que será una matriz de leds de 8 x 32 elementos. La comunicación será por puerto serial UART a 9600 bps.
 
 Es importante mencionar que después de enviar cada comando se debe
-agregar el símbolo **`!`**. Esto indicará al microcontrolador del módulo que se a terminado de enviar un mensaje. Para definir una acción en el módulo, se deben de enviar una secuencia de comandos en
+agregar el símbolo **`!`**. Esto indicará al microcontrolador del módulo que se ha terminado de enviar un mensaje. Para definir una acción en el módulo, se deben de enviar una secuencia de comandos en
 un orden especifico y al finalizar cada secuencia en forma correcta, el módulo envía el mensaje **`OK!`**.
 
 Los comandos que el usuario podrá colocar serán cinco:
