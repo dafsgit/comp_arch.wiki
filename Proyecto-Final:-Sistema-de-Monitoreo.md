@@ -6,6 +6,22 @@ Se realizará la lectura de cinco variables físicas: temperatura, humedad, dist
 # Metodología
 Se expondrá el código ejecutado en la Raspberry y se analizará cada una de sus partes.
 
+## Código UI convertido a python
+El diseño con los elementos gráficos de la interfaz fue hecho con la aplicación Qt Designer como se muestra en la imagen.
+
+![Diseño hecho en Qt Designer](https://github.com/dafsgit/comp_arch/blob/main/img/guipf.PNG)
+
+La aplicación crea el código UI correspondiente al diseño que se haya hecho, el cual se puede transformar en código de python que construya la misma interfaz gráfica. Para ello, se usa el siguiente comando:
+
+```
+pyuic5 -x gui.ui -o gui.py
+```
+
+Así, se tiene el código de python que al ejecutarlo sólo muestra la interfaz, pero los elementos no tienen ninguna funcionalidad todavía.
+
+## Código de funcionalidad
+El programa que se ejecutará en realidad va a implementar el diseño armado anteriormente y dar funcionalidad a los elementos gráficos.
+
 ```python
 firebase = pyrebase.initialize_app(config)
 auth = firebase.auth()
