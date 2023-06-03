@@ -86,7 +86,9 @@ class Ui_MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
 			h = 0
 ```
 
+Se crea una continuación de la clase utilizada en el código de la interfaz y se declara una función llamada `sensorLoop`, la cual hará la actualización de los valores en los sensores y se estará ejecutando continuamente simulando un ciclo infinito.
 
+Lo primero que hace esta función es adquirir el valor actual de temperatura y humedad detectados por el sensor digital DHT11 con la instancia previamente creada y funciones ya existentes en su librería.
 
 ```python
 		if GPIO.input(lPin) == 0:
@@ -96,6 +98,8 @@ class Ui_MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
 			lVal = False
 			lStr = 'OFF'
 ```
+
+Después lee el dato dado por el sensor digital de luz, el cual entrega LOW si hay luz y HIGH si no hay, por lo que se asignan valores booleanos y strings dependiendo del valor que tome.
 
 ```python
 		d = float(format(dInstance.distance*100, '.2f'))
@@ -107,6 +111,8 @@ class Ui_MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
 			fVal = False
 			fStr = 'OFF'
 ```
+
+La librería GPIOZERO tiene una función específica para leer la distancia en metros que se obtiene del sensor ultrasónico, la cual se convierte en centímetros con una simple multiplicación y se limita el valor a dos decimales. El sensor de flama se lee igual que el de luz, sólo que entrega HIGH si hay flama y LOW si no hay.
 
 ```python
 		image = Image.new('1', (width, height))
@@ -125,12 +131,16 @@ class Ui_MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
 		disp.show()
 ```
 
+Se mandan strings a la pantalla OLED con el nombre y valor de las cinco variables físicas actualizadas.
+
 ```python
 		command1 = 'control!write!T' + str(int(t)) + ' H' + str(int(h)) + ' L' + lStr + ' D' + str(int(d)) + ' F' + fStr + '*'
 		command2 = 'control!show!'
 		s.write(command1.encode())
 		s.write(command2.encode())
 ```
+
+Para desplegar de manera muy sencilla la información en la matriz de LEDs, se le mandan los comandos `control!` y `write!` al Arduino seguidos del string a desplegar, el cual contiene la inicial de cada variable física seguida de su valor (número entero u ON/OFF). Los comandos que se mandan para mostrar el string son `control!` y `show!`.
 
 ```python
 		window.lcd_tmp.display(t)
@@ -139,6 +149,8 @@ class Ui_MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
 		window.lcd_dst.display(d)
 		window.cb_flm.setChecked(fVal)
 ```
+
+La interfaz GUI también tiene que actualizarse, por lo que se despliegan los valores nuevos de las variables físicas en el elemento gráfico correspondiente: la temperatura y la distancia se muestran en displays LCD, la humedad en una barra de progreso, y la presencia de luz y flama en check boxes.
 
 ```python
 		dtTemp = {"Temperatura": f"{t}"}
@@ -153,11 +165,15 @@ class Ui_MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
 		db.child("Sensores").child("F").update(dtFlme)
 ```
 
+La base de datos también actualiza los valores de cada variable en una forma parecida a un diccionario.
+
 ```python
 		timeNow = datetime.datetime.now()
 		window.lbl_time.setText("Última actualización: " + str(timeNow))
 		print("Última actualización: " + str(timeNow))
 ```
+
+La hora y fecha específica de la actualización se despliega tanto en la interfaz GUI como en la terminal.
 
 ```python
 	def __init__(self, *args, **kwargs):
@@ -169,6 +185,8 @@ class Ui_MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
 		timer.start(5000)
 ```
 
+La clase de la interfaz GUI también tiene una función de inicialización, donde se llama a todos los elementos gráficos y se configura un timer que vence cada 5 segundos (5000 ms); cuando el timer se acaba, manda a llamar a la función `sensorLoop`.
+
 ```python
 if __name__ == "__main__":
 	app = QtWidgets.QApplication([])
@@ -177,6 +195,7 @@ if __name__ == "__main__":
 	app.exec_()
 ```
 
+Por último, el `main` del programa manda a llamar a la interfaz GUI, la inicializa, la muestra y se encarga de que siga ejecutándose.
 
 # Resultados
 
@@ -185,17 +204,19 @@ Para que el programa funcione como es debido, se deben conectar los pines de la 
 
 
 ## Secuencia de configuración
-También se subió el programa [blabla] al Arduino por medio del IDE oficial con ayuda de una computadora. Después, el Arduino se conectó al puerto USB de la Raspberry con un adaptador y el programa fue ejecutado en la terminal de la Raspberry de la siguiente manera. Es importante mencionar que la terminal debe estar dentro de la carpeta que contiene el archivo de python.
+Primero se sube el programa que maneja la matriz de LEDs al Arduino por medio del IDE oficial con ayuda de una computadora. Después se deben hacer las conexiones mencionadas previamente, incluyendo al Arduino con el puerto USB de la Raspberry. El código de funcionalidad tiene que ser ejecutado en la terminal de la Raspberry de la siguiente manera. Es importante mencionar que la terminal debe estar dentro de la carpeta que contiene el archivo de python.
 
 ```
 $ python3 proyfin.py
 ```
 
 ## Guía de uso
+Una vez activado el sistema no se necesita hacer nada más que observar los cambios en la pantalla OLED, la matriz de LEDs, la interfaz GUI y la base de datos. Se puede estimular el sistema cambiando la posición de algún objeto respecto al sensor ultrasónico de distancia, encendiendo una flama cerca del sensor correspondiente, colocar un dedo encima del sensor de luz para bloquearlo por completo o poniendo un flash cerca de él.
 
+Se puede observar en el siguiente vídeo que el sistema de monitoreo funciona correctamente. Los valores se actualizan en todos los actuadores y cambian de acuerdo a las lecturas de los sensores.
 
 # Conclusiones
-
+Me agradó bastante hacer un proyecto integrando todas las prácticas pasadas, aprendí cómo interconectar varios recursos con múltiples sensores, así como manejar una base de datos en tiempo real. Gracias a este proyecto adquirí más experiencia y confianza para armar circuitos que usan microcontroladores y microprocesadores.
 
 
 _<sub>Escrito por Dafne V. Peña Cortés (A01732610).</sub>_
