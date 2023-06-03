@@ -7,8 +7,160 @@ Se realizará la lectura de cinco variables físicas: temperatura, humedad, dist
 Se expondrá el código ejecutado en la Raspberry y se analizará cada una de sus partes.
 
 ```python
-
+firebase = pyrebase.initialize_app(config)
+auth = firebase.auth()
+email = "?????????@???.??"
+password = "????????"
+try:
+	signin = auth.sign_in_with_email_and_password(email, password)
+	print("You're in")
+except:
+	print("Invalid credentials")
+db = firebase.database()
 ```
+
+Con los datos de enlace proporcionados por Firebase, se hace la configuración y autenticación inicial para poder tener una sesión o instancia abierta de la base de datos en tiempo real, y así poder enviar los datos.
+
+```python
+GPIO.setmode(GPIO.BCM)
+GPIO.setwarnings(False)
+GPIO.cleanup()
+
+th = 14
+thInstance = dht11.DHT11(th)
+t = 0
+h = 0
+
+lPin = 15
+GPIO.setup(lPin, GPIO.IN)
+
+echo = 23
+trigger = 24
+dInstance = DistanceSensor(echo, trigger)
+
+fPin = 18
+GPIO.setup(fPin, GPIO.IN)
+```
+
+Después se hace la configuración de pines de entrada y salida de la Raspberry. El pin 14 se utiliza para el sensor de temperatura y humedad, con el cual se invoca a una instancia de dicha clase en una librería ya existente. El pin 15 corresponde a la salida del sensor de luz digital, el cual se declara como una entrada. Los pines 23 y 24 fungen como echo y trigger del sensor ultrasónico, del cual también se invoca una instancia. El pin 18 se declara como entrada porque se conecta la salida del sensor de flama.
+
+```python
+i2c = busio.I2C(SCL, SDA)
+disp = adafruit_ssd1306.SSD1306_I2C(128, 64, i2c)
+disp.fill(0)
+disp.show()
+width = disp.width
+height = disp.height
+font = ImageFont.load_default()
+
+s = serial.Serial('/dev/ttyACM0', 9600)
+```
+
+Las últimas configuraciones corresponden a la pantalla OLED y el puerto serial de la Raspberry. La pantalla OLED utiliza I2C, por lo que se abre una sesión de dicho protocolo llamando a los pines SCL y SDA. Luego se limpia la pantalla y se inicializa la fuente deseada para el texto. Se configura el baudrate del puerto serial porque se utilizará para comunicarse y mandar comandos a Arduino, quien maneja la matriz de LEDs con el mismo programa de [esta práctica](https://github.com/dafsgit/comp_arch/wiki/Pr%C3%A1ctica-6:-Dise%C3%B1o-modular-(parte-2)).
+
+```python
+class Ui_MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
+	def sensorLoop(self):
+		thValues = thInstance.read()
+		if thValues.is_valid():
+			t = thValues.temperature
+			h = thValues.humidity
+		else:
+			t = 0
+			h = 0
+```
+
+
+
+```python
+		if GPIO.input(lPin) == 0:
+			lVal = True
+			lStr = 'ON'
+		else:
+			lVal = False
+			lStr = 'OFF'
+```
+
+```python
+		d = float(format(dInstance.distance*100, '.2f'))
+
+		if GPIO.input(fPin) == 1:
+			fVal = True
+			fStr = 'ON'
+		else:
+			fVal = False
+			fStr = 'OFF'
+```
+
+```python
+		image = Image.new('1', (width, height))
+		draw = ImageDraw.Draw(image)
+		draw.text((10, 4), 'Temp (°C):', font=font, fill=255)
+		draw.text((88, 4), f'{t}', font=font, fill=255)
+		draw.text((10, 16), 'Hum (%):', font=font, fill=255)
+		draw.text((88, 16), f'{h}', font=font, fill=255)
+		draw.text((10, 28), 'Light:', font=font, fill=255)
+		draw.text((88, 28), lStr, font=font, fill=255)
+		draw.text((10, 40), 'Dist (cm):', font=font, fill=255)
+		draw.text((88, 40), f'{d}', font=font, fill=255)
+		draw.text((10, 52), 'Flame:', font=font, fill=255)
+		draw.text((88, 52), fStr, font=font, fill=255)
+		disp.image(image)
+		disp.show()
+```
+
+```python
+		command1 = 'control!write!T' + str(int(t)) + ' H' + str(int(h)) + ' L' + lStr + ' D' + str(int(d)) + ' F' + fStr + '*'
+		command2 = 'control!show!'
+		s.write(command1.encode())
+		s.write(command2.encode())
+```
+
+```python
+		window.lcd_tmp.display(t)
+		window.pb_hmd.setValue(int(h))
+		window.cb_lgt.setChecked(lVal)
+		window.lcd_dst.display(d)
+		window.cb_flm.setChecked(fVal)
+```
+
+```python
+		dtTemp = {"Temperatura": f"{t}"}
+		db.child("Sensores").child("T").update(dtTemp)
+		dtHumi = {"Humedad": f"{h}"}
+		db.child("Sensores").child("H").update(dtHumi)
+		dtLght = {"Luz": lStr}
+		db.child("Sensores").child("L").update(dtLght)
+		dtDist = {"Distancia": f"{d}"}
+		db.child("Sensores").child("D").update(dtDist)
+		dtFlme = {"Flama": fStr}
+		db.child("Sensores").child("F").update(dtFlme)
+```
+
+```python
+		timeNow = datetime.datetime.now()
+		window.lbl_time.setText("Última actualización: " + str(timeNow))
+		print("Última actualización: " + str(timeNow))
+```
+
+```python
+	def __init__(self, *args, **kwargs):
+		QtWidgets.QMainWindow.__init__(self, *args, **kwargs)
+		self.setupUi(self)
+	
+		timer = QtCore.QTimer(self)
+		timer.timeout.connect(self.sensorLoop)
+		timer.start(5000)
+```
+
+```python
+if __name__ == "__main__":
+	app = QtWidgets.QApplication([])
+	window = Ui_MainWindow()
+	window.show()
+	app.exec_()
+```
+
 
 # Resultados
 
