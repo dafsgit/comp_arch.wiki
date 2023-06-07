@@ -213,7 +213,7 @@ $ python3 proyfin.py
 ## Guía de uso
 Una vez activado el sistema no se necesita hacer nada más que observar los cambios en la pantalla OLED, la matriz de LEDs, la interfaz GUI y la base de datos. Se puede estimular el sistema cambiando la posición de algún objeto respecto al sensor ultrasónico de distancia, colocando un objeto por arriba del sensor de presencia, colocar un dedo encima del sensor de luz para bloquearlo por completo o poniendo un flash cerca de él.
 
-Se puede observar en el siguiente vídeo que el sistema de monitoreo funciona correctamente. Los valores se actualizan en todos los actuadores y cambian de acuerdo a las lecturas de los sensores.
+Se puede observar en el [siguiente vídeo](https://youtu.be/PQYK5D5DkRU) que el sistema de monitoreo funciona correctamente. Los valores se actualizan en todos los actuadores y cambian de acuerdo a las lecturas de los sensores.
 
 # Conclusiones
 Me agradó bastante hacer un proyecto integrando todas las prácticas pasadas, aprendí cómo interconectar varios recursos con múltiples sensores, así como manejar una base de datos en tiempo real. Gracias a este proyecto adquirí más experiencia y confianza para armar circuitos que usan microcontroladores y microprocesadores.
