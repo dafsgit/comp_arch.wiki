@@ -1,7 +1,7 @@
 # Descripción
 Usando las prácticas que se hicieron durante el semestre, se diseñará e implementará un sistema de monitoreo con la Raspberry como computadora del sistema.
 
-Se realizará la lectura de cinco variables físicas: temperatura, humedad, distancia, luz y flama. Las variables se mostrarán por 3 métodos: interfaz GUI, pantalla OLED y matriz de LEDs. Los 5 sensores y 2 displays se comunican con alguno de los protocolos analizados en la clase (I2C, UART, GPIO, etc). Los valores se publicarán en una base de datos provista por el servicio gratuito de Google Firebase y se mostrarán en una tabla.
+Se realizará la lectura de cinco variables físicas: temperatura, humedad, distancia, luz y presencia. Las variables se mostrarán por 3 métodos: interfaz GUI, pantalla OLED y matriz de LEDs. Los 5 sensores y 2 displays se comunican con alguno de los protocolos analizados en la clase (I2C, UART, GPIO, etc). Los valores se publicarán en una base de datos provista por el servicio gratuito de Google Firebase y se mostrarán en una tabla.
 
 # Metodología
 Se expondrá el código ejecutado en la Raspberry y se analizará cada una de sus partes.
@@ -58,7 +58,7 @@ fPin = 18
 GPIO.setup(fPin, GPIO.IN)
 ```
 
-Después se hace la configuración de pines de entrada y salida de la Raspberry. El pin 14 se utiliza para el sensor de temperatura y humedad, con el cual se invoca a una instancia de dicha clase en una librería ya existente. El pin 15 corresponde a la salida del sensor de luz digital, el cual se declara como una entrada. Los pines 23 y 24 fungen como echo y trigger del sensor ultrasónico, del cual también se invoca una instancia. El pin 18 se declara como entrada porque se conecta la salida del sensor de flama.
+Después se hace la configuración de pines de entrada y salida de la Raspberry. El pin 14 se utiliza para el sensor de temperatura y humedad, con el cual se invoca a una instancia de dicha clase en una librería ya existente. El pin 15 corresponde a la salida del sensor de luz digital, el cual se declara como una entrada. Los pines 23 y 24 fungen como echo y trigger del sensor ultrasónico, del cual también se invoca una instancia. El pin 18 se declara como entrada porque se conecta la salida del sensor de presencia.
 
 ```python
 i2c = busio.I2C(SCL, SDA)
@@ -112,7 +112,7 @@ Después lee el dato dado por el sensor digital de luz, el cual entrega LOW si h
 			fStr = 'OFF'
 ```
 
-La librería GPIOZERO tiene una función específica para leer la distancia en metros que se obtiene del sensor ultrasónico, la cual se convierte en centímetros con una simple multiplicación y se limita el valor a dos decimales. El sensor de flama se lee igual que el de luz, sólo que entrega HIGH si hay flama y LOW si no hay.
+La librería GPIOZERO tiene una función específica para leer la distancia en metros que se obtiene del sensor ultrasónico, la cual se convierte en centímetros con una simple multiplicación y se limita el valor a dos decimales. El sensor de presencia se lee igual que el de luz, sólo que entrega HIGH si hay alguien y LOW si no hay.
 
 ```python
 		image = Image.new('1', (width, height))
@@ -150,7 +150,7 @@ Para desplegar de manera muy sencilla la información en la matriz de LEDs, se l
 		window.cb_flm.setChecked(fVal)
 ```
 
-La interfaz GUI también tiene que actualizarse, por lo que se despliegan los valores nuevos de las variables físicas en el elemento gráfico correspondiente: la temperatura y la distancia se muestran en displays LCD, la humedad en una barra de progreso, y la presencia de luz y flama en check boxes.
+La interfaz GUI también tiene que actualizarse, por lo que se despliegan los valores nuevos de las variables físicas en el elemento gráfico correspondiente: la temperatura y la distancia se muestran en displays LCD, la humedad en una barra de progreso, y la presencia de luz y presencia en check boxes.
 
 ```python
 		dtTemp = {"Temperatura": f"{t}"}
@@ -161,7 +161,7 @@ La interfaz GUI también tiene que actualizarse, por lo que se despliegan los va
 		db.child("Sensores").child("L").update(dtLght)
 		dtDist = {"Distancia": f"{d}"}
 		db.child("Sensores").child("D").update(dtDist)
-		dtFlme = {"Flama": fStr}
+		dtFlme = {"Presencia": fStr}
 		db.child("Sensores").child("F").update(dtFlme)
 ```
 
@@ -211,7 +211,7 @@ $ python3 proyfin.py
 ```
 
 ## Guía de uso
-Una vez activado el sistema no se necesita hacer nada más que observar los cambios en la pantalla OLED, la matriz de LEDs, la interfaz GUI y la base de datos. Se puede estimular el sistema cambiando la posición de algún objeto respecto al sensor ultrasónico de distancia, encendiendo una flama cerca del sensor correspondiente, colocar un dedo encima del sensor de luz para bloquearlo por completo o poniendo un flash cerca de él.
+Una vez activado el sistema no se necesita hacer nada más que observar los cambios en la pantalla OLED, la matriz de LEDs, la interfaz GUI y la base de datos. Se puede estimular el sistema cambiando la posición de algún objeto respecto al sensor ultrasónico de distancia, colocando un objeto por arriba del sensor de presencia, colocar un dedo encima del sensor de luz para bloquearlo por completo o poniendo un flash cerca de él.
 
 Se puede observar en el siguiente vídeo que el sistema de monitoreo funciona correctamente. Los valores se actualizan en todos los actuadores y cambian de acuerdo a las lecturas de los sensores.
 
