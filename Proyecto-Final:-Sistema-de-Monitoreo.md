@@ -77,13 +77,11 @@ Las últimas configuraciones corresponden a la pantalla OLED y el puerto serial 
 ```python
 class Ui_MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
 	def sensorLoop(self):
+		global t, h, thValues
 		thValues = thInstance.read()
 		if thValues.is_valid():
 			t = thValues.temperature
 			h = thValues.humidity
-		else:
-			t = 0
-			h = 0
 ```
 
 Se crea una continuación de la clase utilizada en el código de la interfaz y se declara una función llamada `sensorLoop`, la cual hará la actualización de los valores en los sensores y se estará ejecutando continuamente simulando un ciclo infinito.
@@ -91,6 +89,7 @@ Se crea una continuación de la clase utilizada en el código de la interfaz y s
 Lo primero que hace esta función es adquirir el valor actual de temperatura y humedad detectados por el sensor digital DHT11 con la instancia previamente creada y funciones ya existentes en su librería.
 
 ```python
+		global lPin
 		if GPIO.input(lPin) == 0:
 			lVal = True
 			lStr = 'ON'
@@ -104,7 +103,8 @@ Después lee el dato dado por el sensor digital de luz, el cual entrega LOW si h
 ```python
 		d = float(format(dInstance.distance*100, '.2f'))
 
-		if GPIO.input(fPin) == 1:
+		global fPin
+		if GPIO.input(fPin) == 0:
 			fVal = True
 			fStr = 'ON'
 		else:
@@ -125,7 +125,7 @@ La librería GPIOZERO tiene una función específica para leer la distancia en m
 		draw.text((88, 28), lStr, font=font, fill=255)
 		draw.text((10, 40), 'Dist (cm):', font=font, fill=255)
 		draw.text((88, 40), f'{d}', font=font, fill=255)
-		draw.text((10, 52), 'Flame:', font=font, fill=255)
+		draw.text((10, 52), 'Presence:', font=font, fill=255)
 		draw.text((88, 52), fStr, font=font, fill=255)
 		disp.image(image)
 		disp.show()
@@ -134,7 +134,7 @@ La librería GPIOZERO tiene una función específica para leer la distancia en m
 Se mandan strings a la pantalla OLED con el nombre y valor de las cinco variables físicas actualizadas.
 
 ```python
-		command1 = 'control!write!T' + str(int(t)) + ' H' + str(int(h)) + ' L' + lStr + ' D' + str(int(d)) + ' F' + fStr + '*'
+		command1 = 'control!write!T' + str(int(t)) + ' H' + str(int(h)) + ' L' + lStr + ' D' + str(int(d)) + ' P' + fStr + '*'
 		command2 = 'control!show!'
 		s.write(command1.encode())
 		s.write(command2.encode())
@@ -154,15 +154,15 @@ La interfaz GUI también tiene que actualizarse, por lo que se despliegan los va
 
 ```python
 		dtTemp = {"Temperatura": f"{t}"}
-		db.child("Sensores").child("T").update(dtTemp)
+		db.child("Sensores").update(dtTemp)
 		dtHumi = {"Humedad": f"{h}"}
-		db.child("Sensores").child("H").update(dtHumi)
+		db.child("Sensores").update(dtHumi)
 		dtLght = {"Luz": lStr}
-		db.child("Sensores").child("L").update(dtLght)
+		db.child("Sensores").update(dtLght)
 		dtDist = {"Distancia": f"{d}"}
-		db.child("Sensores").child("D").update(dtDist)
+		db.child("Sensores").update(dtDist)
 		dtFlme = {"Presencia": fStr}
-		db.child("Sensores").child("F").update(dtFlme)
+		db.child("Sensores").update(dtFlme)
 ```
 
 La base de datos también actualiza los valores de cada variable en una forma parecida a un diccionario.
