@@ -202,6 +202,26 @@ Por último, el `main` del programa manda a llamar a la interfaz GUI, la inicial
 ## Diagrama de conexiones
 Para que el programa funcione como es debido, se deben conectar los pines de la Raspberry a los sensores, lo cual se realizó de la siguiente manera:
 
+| Raspberry | DHT11 | HC-SR04 | Mod. Fotorresistencia | Mod. Infrarrojo |
+| :---: | :---: | :---: | :---: | :---: |
+| 3V3 | V<sub>cc</sub> | - | V<sub>cc</sub> | + |
+| 5V | - | V<sub>cc</sub> | - | - |
+| GND | GND | GND | GND | G |
+| GPIO 14 | DATA | - | - | - |
+| GPIO 15 | - | - | D0 | - |
+| GPIO 18 | - | - | - | D0 |
+| GPIO 23 | - | Echo | - | - |
+| GPIO 24 | - | Trigger | - | - |
+
+Las conexiones del Arduino con la matriz de LEDs 8x32 también se presentan a continuación:
+
+| Arduino | Matriz de LEDs 8x32 |
+| :---: | :---: |
+| 10 | CS |
+| 11 | CLK |
+| 12 | DIN |
+| 5V | V<sub>cc</sub> |
+| GND | GND |
 
 ## Secuencia de configuración
 Primero se sube el programa que maneja la matriz de LEDs al Arduino por medio del IDE oficial con ayuda de una computadora. Después se deben hacer las conexiones mencionadas previamente, incluyendo al Arduino con el puerto USB de la Raspberry. El código de funcionalidad tiene que ser ejecutado en la terminal de la Raspberry de la siguiente manera. Es importante mencionar que la terminal debe estar dentro de la carpeta que contiene el archivo de python.
